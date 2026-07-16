@@ -1,5 +1,6 @@
 package com.github.hienlamdev.subject1.service;
 
+import com.github.hienlamdev.subject1.dto.response.InstructorCreateRequest;
 import com.github.hienlamdev.subject1.model.Instructor;
 import com.github.hienlamdev.subject1.repository.InstructorRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,24 +21,26 @@ public class InstructorService {
     }
 
     public Instructor getInstructorById(Long id) {
-        return instructorRepository.findById(id);
+        return instructorRepository.findById(id).orElseThrow(() -> new RuntimeException("Instructor with id not exist"));
     }
 
-    public Instructor createInstructor(Instructor instructor) {
-        instructorRepository.create(instructor);
-        return instructor;
+    public Instructor createInstructor(InstructorCreateRequest req) {
+        Instructor newInstructor = new Instructor();
+        newInstructor.setName(req.getName());
+        newInstructor.setEmail(req.getEmail());
+        return instructorRepository.save(newInstructor);
     }
 
-    public Instructor updateInstructor(Long id, Instructor instructor) {
-        instructorRepository.update(id, instructor);
-        return instructorRepository.findById(id);
+    public Instructor updateInstructor(InstructorCreateRequest req, Long id) {
+        Instructor instructor = instructorRepository.findById(id).orElseThrow(() -> new RuntimeException("Instructor with id not exist"));
+        instructor.setName(req.getName());
+        instructor.setEmail(req.getEmail());
+        return instructorRepository.save(instructor);
     }
 
     public Instructor deleteInstructorById(Long id) {
-        Instructor deleted = instructorRepository.findById(id);
-        if (deleted != null) {
-            instructorRepository.deleteById(id);
-        }
-        return deleted;
+        Instructor instructor = instructorRepository.findById(id).orElseThrow(() -> new RuntimeException("Instructor with id not exist"));
+        instructorRepository.deleteById(id);
+        return instructor;
     }
 }

@@ -1,6 +1,7 @@
 package com.github.hienlamdev.subject1.controller;
 
 import com.github.hienlamdev.subject1.dto.response.ApiResponse;
+import com.github.hienlamdev.subject1.dto.response.InstructorCreateRequest;
 import com.github.hienlamdev.subject1.model.Instructor;
 import com.github.hienlamdev.subject1.service.InstructorService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -34,14 +35,14 @@ public class InstructorController {
         }
     }
     @PostMapping
-    public ResponseEntity<ApiResponse<Instructor>> createInstructor(@RequestBody Instructor instructor) {
-        Instructor createdInstructor = instructorService.createInstructor(instructor);
+    public ResponseEntity<ApiResponse<Instructor>> createInstructor(@RequestBody InstructorCreateRequest req) {
+        Instructor createdInstructor = instructorService.createInstructor(req);
         ApiResponse<Instructor> response = new ApiResponse<>(true, "Instructor created successfully", createdInstructor);
         return ResponseEntity.status(201).body(response);
     }
     @PutMapping("/{id}")
-    public ResponseEntity<ApiResponse<Instructor>> updateInstructor(@PathVariable long id, @RequestBody Instructor instructor) {
-        Instructor updatedInstructor = instructorService.updateInstructor(id, instructor);
+    public ResponseEntity<ApiResponse<Instructor>> updateInstructor(@PathVariable long id, @RequestBody InstructorCreateRequest req) {
+        Instructor updatedInstructor = instructorService.updateInstructor(req, id);
         if (updatedInstructor != null) {
             ApiResponse<Instructor> response = new ApiResponse<>(true, "Instructor updated successfully", updatedInstructor);
             return ResponseEntity.ok(response);
